@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Two numbers</title>
+<meta name="claude:search" content="A playable lesson in how to think through the Two Sum coding problem. Words fade in on a black screen and ask you to find two numbers that add up to a target, first among 5, then 10, 20 and 30. You work out a quicker way by playing, say it in your own words, then write and run the Python. Also: interactive coding story, algorithm game, learn to code experience.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f4f2ee;--dim:#98958f;--line:#3a3936;--serif:Newsreader,Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#000;color:var(--ink);font:300 19px/1.5 var(--serif);display:flex;flex-direction:column;overflow-x:clip}
+[hidden]{display:none!important}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,5vh,52px);padding:32px max(5vw,16px);width:100%;max-width:1000px;margin:auto}
+#words{margin:0;font-size:clamp(32px,5.6vw,58px);line-height:1.16;text-align:center;text-wrap:balance;max-width:23ch;min-height:1.16em}
+#words span{display:inline-block;opacity:0;animation:in .9s ease forwards;white-space:pre}
+@keyframes in{from{opacity:0;transform:translateY(.18em)}to{opacity:1;transform:none}}
+#play{width:100%;display:flex;flex-direction:column;align-items:center;gap:24px}
+#play:empty{display:none}
+#play>*{animation:in .9s ease both}
+.nums{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;max-width:760px}
+.n{font:300 var(--s,44px)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;width:calc(var(--s,44px)*2);height:calc(var(--s,44px)*2);min-width:44px;min-height:44px;border-radius:50%;border:0;background:none;color:var(--ink);padding:0;display:grid;place-items:center;transition:background .3s,color .3s,opacity .5s}
+button.n{cursor:pointer}
+.n[aria-pressed=true],.n.on{background:var(--ink);color:#000}
+.n.past{opacity:.28}
+.n.no{animation:no .35s}
+@keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.say{margin:0;color:var(--dim);font-size:21px;text-align:center;min-height:1.5em;text-wrap:balance}
+.huge{font-size:clamp(110px,24vw,210px);line-height:1;font-variant-numeric:lining-nums}
+button{font:400 19px/1.2 var(--serif);color:var(--ink);cursor:pointer}
+.b{min-height:48px;padding:0 26px;border:1px solid var(--dim);border-radius:99px;background:none}
+.b.go{background:var(--ink);color:#000;border-color:var(--ink)}
+.b:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+input:focus-visible,textarea:focus-visible{outline:0;border-color:var(--ink);box-shadow:0 1px 0 var(--ink)}textarea:focus-visible{box-shadow:0 0 0 1px var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
+input,textarea{font:300 24px/1.45 var(--serif);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--dim);border-radius:0;padding:8px 4px;text-align:center}
+input.num{width:130px;font-size:44px}
+input.long{width:min(480px,100%)}
+textarea{width:min(640px,100%);min-height:130px;border:1px solid var(--line);border-radius:6px;padding:14px 16px;text-align:left;resize:vertical;font-size:21px}
+textarea.code{width:100%;min-height:330px;font:16px/1.65 var(--mono);tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere}
+.goal{margin:0;color:var(--dim);font-size:22px}.goal b{color:var(--ink);font-weight:400;font-size:32px;font-variant-numeric:lining-nums;margin-left:6px}
+#play>.goal{margin-bottom:-10px}
+.pad{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;width:min(520px,100%);min-height:70px;color:var(--dim)}
+.pad b{font-weight:300;font-size:32px;color:var(--ink);font-variant-numeric:lining-nums;animation:in .7s ease both}
+.times{display:grid;grid-template-columns:auto auto;gap:4px 36px;font-size:25px;font-variant-numeric:lining-nums tabular-nums;margin:0}
+.times dt{color:var(--dim);text-align:right}.times dd{margin:0}
+.desk{width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+.desk h2{font:400 19px/1.3 var(--serif);color:var(--dim);margin:0 0 6px}
+.desk p{margin:0 0 18px;overflow-wrap:anywhere;white-space:pre-wrap}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+details code{display:block;font:15px/1.6 var(--mono);white-space:pre-wrap;padding-bottom:12px;overflow-wrap:anywhere}
+#out{min-height:1.5em;font-size:21px;margin-top:16px}
+footer{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px) 16px}
+footer button{border:0;background:none;color:var(--dim);min-height:44px;padding:0 6px}
+#bar{flex:1;height:1px;background:var(--line)}#bar i{display:block;height:1px;background:var(--ink);width:0;transition:width 1s}
+.tight{gap:22px;padding-block:16px}.tight #words{font-size:clamp(26px,3.8vw,40px);max-width:34ch}.tight #play{gap:12px}.tight #play>.goal{margin:0}
+.top{justify-content:flex-start}.top #words{font-size:clamp(28px,4vw,40px);max-width:30ch}
+@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}.nums{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style></head>
+<body>
+<main id="stage"><p id="words" aria-live="polite"></p><div id="play"></div></main>
+<footer><button type="button" id="back">Back</button><div id="bar"><i></i></div><button type="button" id="skip">Skip</button></footer>
+<script>
+{
+const KEY = 'two-numbers';
+const $ = (id) => document.getElementById(id);
+const words = $('words'), play = $('play');
+const S = { at: 0, times: {}, mine: '', code: '' };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids.flat().filter((k) => k != null && k !== false));
+  return n;
+}
+const btn = (text, onclick, go) => el('button', { type: 'button', className: go ? 'b go' : 'b', onclick }, text);
+
+/* ---------- telling the story ----------
+   Each scene is an async function. Leaving a scene bumps `turn`, and every wait in the old one then stops for good. */
+let turn = 0, hurry = null;
+const still = (t) => t === turn ? undefined : new Promise(() => {});
+async function pause(ms) {
+  const t = turn;
+  await new Promise((r) => { const c = setTimeout(r, ms); hurry = () => { clearTimeout(c); r(); }; });
+  hurry = null;
+  await still(t);
+}
+function put(text) {
+  words.setAttribute('aria-label', text);
+  words.replaceChildren(...text.split(' ').map((w, i) => { const s = el('span', { textContent: w + ' ' }); s.style.animationDelay = i * 0.11 + 's'; return s; }));
+}
+/* Fades a sentence in word by word and holds it long enough to read. A tap moves on. */
+async function say(...lines) {
+  for (const line of lines) { put(line); await pause(1300 + line.length * 48); }
+}
+async function show(...nodes) { play.replaceChildren(...nodes); }
+const until = async (set) => { const t = turn; const v = await new Promise(set); await still(t); return v; };
+document.addEventListener('click', (e) => { if (hurry && !e.target.closest('button,input,textarea,summary')) hurry(); });
+
+/* ---------- numbers ---------- */
+/* Distinct numbers where exactly one pair makes the target. `late` keeps the pair's second half near the end. */
+function deal(count, max, late = 0) {
+  for (;;) {
+    const set = new Set();
+    while (set.size < count) set.add(1 + Math.floor(Math.random() * max));
+    const nums = [...set], sums = new Map();
+    for (let i = 0; i < count; i++) for (let j = i + 1; j < count; j++) {
+      const s = nums[i] + nums[j];
+      sums.set(s, sums.has(s) ? null : [i, j]);
+    }
+    const good = [...sums].filter(([, p]) => p && p[1] >= late && p[1] - p[0] > 1);
+    if (good.length) {
+      const [target, pair] = good[Math.floor(Math.random() * good.length)];
+      return { nums, target, pair };
+    }
+  }
+}
+const sizeFor = (n) => (n <= 5 ? 'clamp(34px,6vw,56px)' : n <= 10 ? 'clamp(28px,4.6vw,42px)' : 'clamp(21px,3vw,28px)');
+const secs = (ms) => { const s = Math.max(1, Math.round(ms / 1000)); return s === 1 ? '1 second' : s + ' seconds'; };
+
+function hunt({ count, max, open, lines }) {
+  return async () => {
+    const { nums, target } = deal(count, max);
+    await say(...open);
+    const note = el('p', { className: 'say', role: 'status' });
+    let first = null, done;
+    const chips = nums.map((n) => el('button', { type: 'button', className: 'n', textContent: n, ariaPressed: 'false', onclick: () => {
+      const me = chips[nums.indexOf(n)];
+      if (first === n) { first = null; me.setAttribute('aria-pressed', 'false'); return; }
+      me.setAttribute('aria-pressed', 'true');
+      if (first === null) { first = n; note.textContent = ''; return; }
+      const other = chips[nums.indexOf(first)], sum = first + n;
+      if (sum === target) { for (const c of chips) { c.disabled = true; if (c !== me && c !== other) c.classList.add('past'); } note.textContent = `${first} + ${n} = ${target}`; return done('found'); }
+      note.textContent = `${first} + ${n} = ${sum}, not ${target}`;
+      first = null;
+      for (const c of [me, other]) { c.classList.add('no'); setTimeout(() => { c.classList.remove('no'); c.setAttribute('aria-pressed', 'false'); }, 380); }
+    } }));
+    const box = el('div', { className: 'nums' }, chips);
+    box.style.setProperty('--s', sizeFor(count));
+    await show(box, note);
+    put(`Two of them add up to ${target}.`);
+    const began = Date.now();
+    const quit = btn('This is taking too long', () => done('quit'));
+    let offer = 0;
+    if (count >= 10) offer = setTimeout(() => { if (box.isConnected) play.append(quit); }, count >= 20 ? 12000 : 25000);
+    const how = await until((r) => { done = r; });
+    clearTimeout(offer); quit.remove();
+    S.times[count] = how === 'found' ? Date.now() - began : 0; save();
+    await pause(700);
+    await say(how === 'found' ? `${secs(S.times[count])}.` : 'It is. Hold on to that feeling.', ...lines);
+    next();
+  };
+}
+
+/* ---------- scenes ---------- */
+const SCENES = [
+  hunt({ count: 5, max: 20, open: ['Here are five numbers.'], lines: ['Easy.'] }),
+  hunt({ count: 10, max: 60, open: ['Now ten.'], lines: [] }),
+  hunt({ count: 20, max: 200, open: ['Twenty.'], lines: [] }),
+  hunt({ count: 30, max: 400, open: ['Thirty.'], lines: [] }),
+
+  async function pairs() {
+    const rows = [5, 10, 20, 30].filter((n) => n in S.times).flatMap((n) => [el('dt', {}, `${n} numbers`), el('dd', {}, S.times[n] ? secs(S.times[n]) : 'gave up')]);
+    if (rows.length) await show(el('dl', { className: 'times' }, rows));
+    await say('It got harder fast.');
+    await pause(1500);
+    await show();
+    await say('Say you check every pair.', 'Five numbers make 10 pairs.', 'Thirty make 435.', 'Ten thousand make almost 50 million.', 'There has to be a quicker way.');
+    next();
+  },
+
+  async function blind() {
+    await say('Try it differently.', 'One number at a time. No looking back.', 'Find two that add up to 12.');
+    put('');
+    for (const n of [9, 5, 8, 1, 7, 2]) { await show(el('div', { className: 'huge' }, String(n))); await pause(1250); }
+    const picked = [];
+    let done;
+    const chips = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => el('button', { type: 'button', className: 'n', textContent: n, ariaPressed: 'false', onclick: (e) => {
+      const at = picked.indexOf(n);
+      at < 0 ? picked.push(n) : picked.splice(at, 1);
+      e.currentTarget.setAttribute('aria-pressed', String(at < 0));
+      if (picked.length === 2) done();
+    } }));
+    const box = el('div', { className: 'nums' }, chips);
+    box.style.setProperty('--s', '32px');
+    put('Which two add up to 12?');
+    await show(box);
+    await until((r) => { done = r; });
+    const right = picked.includes(5) && picked.includes(7);
+    await pause(500);
+    await show();
+    await say(right ? 'Yes. Now imagine thirty of them.' : 'They were 5 and 7.');
+    await findNotepad();
+    next();
+  },
+
+  async function notepad() {
+    warm();
+    const nums = [6, 9, 2, 14, 8], target = 17, seen = [];
+    await show();
+    await say('Here is a notepad.', `Find two that add up to ${target}.`);
+    const pad = el('div', { className: 'pad' }, 'Nothing written down yet');
+    const goal = () => el('p', { className: 'goal' }, 'Target ', el('b', {}, String(target)));
+    for (const [i, n] of nums.entries()) {
+      const note = el('p', { className: 'say', role: 'status' });
+      const big = el('div', { className: 'huge', style: 'font-size:clamp(72px,11vw,104px)' }, String(n));
+      put(`${i ? 'Now you have' : 'You have'} ${n}. What do you add to make ${target}?`);
+      const need = target - n;
+      await new Promise((ok) => {
+        const box = el('input', { className: 'num', inputMode: 'numeric', autocomplete: 'off', ariaLabel: `What you need with ${n} to reach ${target}` });
+        const check = () => {
+          if (!box.value.trim()) return box.focus();
+          const v = Number(box.value);
+          if (v === need) return ok();
+          note.textContent = Number.isFinite(v) ? `${n} + ${v} = ${n + v}, not ${target}` : 'Type a number.';
+          box.select();
+        };
+        box.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+        show(goal(), big, el('div', { className: 'row' }, box, btn('OK', check, true)), note, pad);
+        box.focus({ preventScroll: true });
+      });
+      put(`You need ${need}. Is ${need} on your notepad?`);
+      const there = seen.includes(need);
+      note.textContent = '';
+      await until((ok) => {
+        const pick = (yes) => { if (yes === there) ok(); else note.textContent = 'Look at your notepad again.'; };
+        show(goal(), big, el('div', { className: 'row' }, btn('Yes', () => pick(true)), btn('No', () => pick(false))), note, pad);
+      });
+      if (there) { await show(); await say(`${need} and ${n}. Found.`); break; }
+      if (!seen.length) pad.replaceChildren();
+      seen.push(n); pad.append(el('b', {}, String(n)));
+      if (i === 0) { await show(pad); await say(`Not yet. So write ${n} down.`); }
+    }
+    await say('You looked at each number once.', 'You never checked a pair.', 'You just asked: have I seen what I need?');
+    next();
+  },
+
+  async function watch() {
+    warm();
+    const { nums, target, pair } = deal(30, 400, 18);
+    await show();
+    await say('Thirty again. Your way.');
+    const chips = nums.map((n) => el('div', { className: 'n' }, String(n)));
+    const box = el('div', { className: 'nums' }, chips), note = el('p', { className: 'say' });
+    box.style.setProperty('--s', sizeFor(30));
+    put(`Find ${target}.`);
+    await show(box, note);
+    await pause(1400);
+    for (let i = 0; i <= pair[1]; i++) {
+      chips[i].classList.add('on');
+      note.textContent = `${nums[i]}. Need ${target - nums[i]}.`;
+      await pause(i < 3 ? 900 : 240);
+      if (i < pair[1]) { chips[i].classList.remove('on'); chips[i].classList.add('past'); }
+    }
+    chips[pair[0]].classList.remove('past'); chips[pair[0]].classList.add('on');
+    note.textContent = `${nums[pair[0]]} + ${nums[pair[1]]} = ${target}`;
+    await pause(1800);
+    await say(`${pair[1] + 1} looks.`, 'Not 435 pairs.');
+    next();
+  },
+
+  async function tell() {
+    warm();
+    await show();
+    await say('Now teach it.');
+    put('How would you tell a friend to do what you just did?');
+    const whole = await answer('Step by step, in your own words', 'area', S.mine, 'I am not sure how to say it');
+    S.mine = !whole || UNSURE.test(whole) ? await inPieces() : whole;
+    save();
+    await show();
+    await say('That is the hard part done.', 'The rest is spelling it for a computer.');
+    next();
+  },
+
+  async function write() {
+    warm();
+    put('Write it.');
+    const out = el('p', { id: 'out', role: 'status' });
+    const box = el('textarea', { className: 'code', id: 'code', value: S.code || START, spellcheck: false, autocapitalize: 'off', ariaLabel: 'Your Python code', onkeydown: codeKeys, oninput: (e) => { S.code = e.target.value; out.textContent = ''; save(); } });
+    let won;
+    const run = btn('Run it', async () => {
+      run.disabled = true;
+      const m = await runCode(box.value, (t) => { out.textContent = t; });
+      run.disabled = false;
+      out.textContent = verdict(m);
+      if (m.results?.every((r) => r.ok)) won();
+    }, true);
+    const done = until((r) => { won = r; });
+    await show(el('div', { className: 'desk' },
+      el('div', {}, box, el('div', { className: 'row', style: 'justify-content:flex-start;margin-top:16px' }, run, btn('Start this over', () => { box.value = START; S.code = ''; save(); out.textContent = ''; })), out),
+      el('div', {}, S.mine && el('h2', {}, 'What you said'), S.mine && el('p', {}, S.mine),
+        el('h2', {}, 'One new thing'), el('p', {}, 'The computer has to say where the two numbers are, counting from 0. So the notepad keeps each number and its position.'),
+        el('h2', {}, 'Stuck on a line?'), HINTS.map(([w, c]) => el('details', {}, el('summary', {}, w), el('code', {}, c))))));
+    await done;
+    await pause(1200);
+    next();
+  },
+
+  async function end() {
+    await show();
+    await say('It works.', 'That problem is called Two Sum.', 'It is number 1 on LeetCode.', 'You solved it before you wrote any code.');
+    put('That is how you learn to think in code.');
+    await show(el('div', { className: 'row' }, btn('Play again', () => { S.times = {}; S.mine = ''; S.code = ''; goTo(0); }), btn('See my code', () => goTo(9))));
+  },
+];
+
+/* ---------- answers people type ----------
+   Every answer gets a reply that fits it, and "I don't know" leads to a smaller question. No path is a dead end. */
+const UNSURE = /\b(idk|dunno|unsure|no idea|no clue|not (really )?sure|(don['’]?t|do not|dont) (really )?know|nothing)\b|^\W*$/i;
+const REPLIES = [
+  { is: /\b(sort|order|ascend|descend|smallest|biggest)/i, says: ['Order helps when you have them all.', 'But they come one at a time.'], again: 'What can you do as each one goes by?' },
+  { is: /\b(writ|wrote|note|list|record|sav(e|ing)|stor(e|ing)|paper|pen|jot|dictionar|array|hash|set\b|map\b|track|log\b|table|keep|kept)/i, says: ['Yes. Write them down.'], done: true },
+  { is: /\b(rememb|memor|recall|forget)/i, says: ['Yes. Your memory is what ran out.', 'So give yourself a better one.'], done: true },
+  { is: /\b(slow|time|pause|longer|faster|speed|wait)/i, says: ['More time helps with six.', 'It will not save you with thirty.'], again: 'What could you do with each number before it goes?' },
+  { is: /\b(subtract|minus|differen|need|missing|look(ing)? for|complement)/i, says: ['Good. You know which number you need.'], again: 'How will you know if it already went by?' },
+  { is: /\b(back|again|see|show|all|screen|visible|once)\b/i, says: ['You want to see the old ones again.', 'They are gone, though.'], again: 'What could you do before each one goes?' },
+];
+const reply = (text) => REPLIES.find((r) => r.is.test(text));
+
+async function findNotepad() {
+  let ask = 'What would have helped?';
+  for (let tries = 0; tries < 3; tries++) {
+    await show();
+    put(ask);
+    const text = await answer('Your answer', 'long', '', 'I am not sure');
+    if (!text || UNSURE.test(text)) { await say('That is fine. Try a smaller one.'); return smaller(); }
+    const r = reply(text);
+    if (!r) { await say('Maybe. Let us test that on a smaller one.'); return smaller(); }
+    await show();
+    await say(...r.says);
+    if (r.done) return;
+    ask = r.again;
+  }
+  return smaller();
+}
+
+/* The same discovery in small steps: feel the memory work, then feel where it runs out. */
+async function smaller() {
+  await show();
+  await say('Find two that add up to 10.');
+  put('The first number is 4. What do you add to make 10?');
+  await number(6, 4, 10);
+  await show();
+  put('');
+  for (const n of [9, 3, 6]) { await show(el('div', { className: 'huge' }, String(n))); await pause(1300); }
+  put('That last one was 6. To make 10 you need a 4. Did a 4 already go by?');
+  const note = el('p', { className: 'say', role: 'status' });
+  await until((ok) => show(el('div', { className: 'row' }, btn('Yes', () => ok()), btn('No', () => { note.textContent = 'Think back to the very first one.'; })), note));
+  await show();
+  await say('Yes. You had it in your head.', 'Four numbers fit in your head.', 'Thirty do not.');
+  put('What do you do in real life when there is too much to remember?');
+  const text = await answer('Your answer', 'long', '', 'Show me');
+  await show();
+  await say(text && reply(text)?.done ? 'Exactly. Do that here.' : 'Most people write it down. Do that here.');
+}
+
+/* Asks for the number that goes with `have` to reach `target`, and shows the sum when it is off. */
+async function number(need, have, target) {
+  const note = el('p', { className: 'say', role: 'status' });
+  await until((ok) => {
+    const box = el('input', { className: 'num', inputMode: 'numeric', autocomplete: 'off', ariaLabel: `What goes with ${have} to reach ${target}` });
+    const check = () => {
+      if (!box.value.trim()) return box.focus();
+      const v = Number(box.value);
+      if (v === need) return ok();
+      note.textContent = Number.isFinite(v) ? `${have} + ${v} = ${have + v}, not ${target}` : 'Type a number.';
+      box.select();
+    };
+    box.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+    show(el('div', { className: 'row' }, box, btn('OK', check, true)), note);
+    box.focus({ preventScroll: true });
+  });
+}
+
+/* Splits "teach it" into three small questions and joins the answers. */
+async function inPieces() {
+  await show();
+  await say('Then one piece at a time.');
+  const said = [];
+  for (const [q, plain] of [['You pick up a number. What do you work out first?', 'Work out the number I need.'], ['Then where do you look?', 'Look for it on the notepad.'], ['And if it is not there?', 'Write this number down and go to the next.']]) {
+    await show();
+    put(q);
+    const text = await answer('Your answer', 'long', '', 'Remind me');
+    if (text && !UNSURE.test(text)) said.push(text);
+    else { said.push(plain); await show(); await say(plain.replace('I need', 'you need')); }
+  }
+  return said.join('\n');
+}
+
+/* Waits for a typed answer. `out` adds a second button that gives back null. */
+function answer(label, kind, value = '', out = '') {
+  return until((done) => {
+    const box = el(kind === 'area' ? 'textarea' : 'input', { className: kind, value, ariaLabel: label, placeholder: label, autocomplete: 'off' });
+    const send = () => box.value.trim() ? done(box.value.trim()) : box.focus();
+    if (kind !== 'area') box.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+    else box.addEventListener('input', () => { S.mine = box.value; save(); });
+    show(box, el('div', { className: 'row' }, btn('Continue', send, true), out && btn(out, () => done(null))));
+    box.focus({ preventScroll: true });
+  });
+}
+
+/* ---------- code ---------- */
+const START = `def two_sum(nums, target):
+    # start with an empty notepad
+
+    # go through the numbers one by one
+
+        # work out the number you need
+
+        # on the notepad? return both positions
+
+        # if not, write this number down
+`;
+const HINTS = [
+  ['Start with an empty notepad', 'seen = {}'],
+  ['Go through the numbers', 'for i, number in enumerate(nums):'],
+  ['Work out what you need', 'difference = target - number'],
+  ['Is it on the notepad?', 'if difference in seen:\n    return [seen[difference], i]'],
+  ['Write this number down', 'seen[number] = i'],
+];
+const TESTS = [
+  { args: [[2, 7, 11, 15], 9], want: [0, 1] }, { args: [[3, 2, 4], 6], want: [1, 2] }, { args: [[3, 3], 6], want: [0, 1] },
+  { args: [[6, 9, 2, 14, 8], 17], want: [1, 4] }, { args: [[-4, 10, 1, 6], 2], want: [0, 3] },
+];
+const list = (v) => JSON.stringify(v).replace(/,/g, ', ');
+function verdict(m) {
+  if (m.broken) return 'Python could not start. Reload the page and try again.';
+  if (m.fatal) return m.fatal;
+  const i = m.results.findIndex((r) => !r.ok);
+  if (i < 0) return 'Every case works.';
+  const r = m.results[i], [nums, target] = TESTS[i].args;
+  return `With ${list(nums)} and target ${target}, ${r.error ? `it stopped: ${r.error}` : `you gave ${r.got === 'None' ? 'nothing' : r.got}`}. It should be ${list(TESTS[i].want)}.`;
+}
+/* Tab indents, Enter keeps the indent, Escape then Tab leaves the box. */
+function codeKeys(e) {
+  const t = e.target;
+  if (e.key === 'Escape') { t.dataset.leave = '1'; return; }
+  if (e.key === 'Tab' && !e.shiftKey && !t.dataset.leave) { e.preventDefault(); document.execCommand('insertText', false, '    '); }
+  else if (e.key === 'Enter' && !e.isComposing) {
+    const line = t.value.slice(0, t.selectionStart).split('\n').at(-1);
+    e.preventDefault();
+    document.execCommand('insertText', false, '\n' + line.match(/^\s*/)[0] + (/:\s*$/.test(line) ? '    ' : ''));
+  }
+  delete t.dataset.leave;
+}
+let worker = null, jobs = 0;
+function warm() { if (!worker) { worker = new Worker('worker.js'); worker.postMessage({ warm: true }); } }
+function runCode(code, tell) {
+  return new Promise((done) => {
+    warm();
+    const id = ++jobs;
+    let clock = 0;
+    const end = (m, kill) => { clearTimeout(clock); if (kill) { worker?.terminate(); worker = null; } done(m); };
+    tell('Running…');
+    worker.onerror = () => end({ broken: true }, true);
+    worker.onmessage = ({ data: m }) => {
+      if (m.loading) tell(`Getting Python ready, ${(m.bytes / 1e6).toFixed(0)} of about 15 MB`);
+      if (m.broken) return end(m, true);
+      if (m.id !== id) return;
+      if (m.started) { tell('Running…'); clock = setTimeout(() => end({ fatal: 'Stopped after 5 seconds. Something in there never ends.' }, true), 5000); }
+      else if (m.results || m.fatal) end(m);
+    };
+    worker.postMessage({ id, lang: 'python', code, fn: 'two_sum', tests: TESTS });
+  });
+}
+
+/* ---------- moving about ---------- */
+function goTo(i) {
+  turn++; hurry = null;
+  S.at = Math.max(0, Math.min(i, SCENES.length - 1)); save();
+  words.replaceChildren(); play.replaceChildren(); scrollTo(0, 0);
+  $('stage').className = S.at === 9 ? 'top' : S.at === 6 ? 'tight' : '';
+  $('bar').firstChild.style.width = (S.at / (SCENES.length - 1)) * 100 + '%';
+  $('back').style.visibility = S.at ? '' : 'hidden';
+  $('skip').style.visibility = S.at < SCENES.length - 1 ? '' : 'hidden';
+  pause(700).then(SCENES[S.at]);
+}
+const next = () => goTo(S.at + 1);
+$('back').addEventListener('click', () => goTo(S.at - 1));
+$('skip').addEventListener('click', next);
+
+function start(hot) {
+  let old = hot?.S;
+  try { old ??= JSON.parse(localStorage.getItem(KEY)); } catch {}
+  if (old && typeof old.at === 'number') Object.assign(S, old);
+  goTo(S.at === SCENES.length - 1 ? 0 : S.at);
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ S: JSON.parse(JSON.stringify(S)) }));
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body></html>
